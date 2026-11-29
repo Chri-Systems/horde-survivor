@@ -2,6 +2,7 @@
 #include <raymath.h>
 
 #include "global.h"
+#include "player.h"
 
 int main() {
   using namespace graphics;
@@ -11,15 +12,17 @@ int main() {
   Vector2 player_position = { static_cast<float>(window_width) / 2, static_cast<float>(window_height) / 2 };
   float player_speed = 300.0f;
 
-  SetTargetFPS(60);
+  SetWindowMonitor(0);
+
+  SetTargetFPS(180);
 
   while (!WindowShouldClose()) {
     dt = GetFrameTime();
     Vector2 player_direction = {};
-    if (IsKeyDown(KEY_D)) player_direction.x = 1;
-    if (IsKeyDown(KEY_A)) player_direction.x = -1;
-    if (IsKeyDown(KEY_S)) player_direction.y = 1;
-    if (IsKeyDown(KEY_W)) player_direction.y = -1;
+
+    player_direction.x = IsKeyDown(KEY_D) - IsKeyDown(KEY_A);
+    player_direction.y = IsKeyDown(KEY_S) - IsKeyDown(KEY_W);
+
     if (player_direction.x != 0 || player_direction.y != 0) {
       player_position += Vector2Normalize(player_direction) * player_speed * dt;
     }
@@ -31,9 +34,10 @@ int main() {
 
     BeginDrawing();
     ClearBackground({40, 40, 40, 255});
-    DrawCircleV(player_position, 20.0f, BLUE);
+    DrawCircleV(player_position, 10.0f, BLUE);
 
     EndDrawing();
   }
   CloseWindow();
 }
+
