@@ -6,35 +6,31 @@
 
 int main() {
   using namespace graphics;
-
   InitWindow(window_width, window_height, "Horde Survivor");
-
-  Vector2 player_position = { static_cast<float>(window_width) / 2, static_cast<float>(window_height) / 2 };
-  float player_speed = 300.0f;
-
   SetWindowMonitor(0);
-
   SetTargetFPS(180);
+
+  Texture2D test = LoadTexture("assets/test1.png");
+  Rectangle source = {0, 0, static_cast<float>(test.width), static_cast<float>(test.height)};
 
   while (!WindowShouldClose()) {
     dt = GetFrameTime();
-    Vector2 player_direction = {};
 
-    player_direction.x = IsKeyDown(KEY_D) - IsKeyDown(KEY_A);
-    player_direction.y = IsKeyDown(KEY_S) - IsKeyDown(KEY_W);
+    player.direction.x = IsKeyDown(KEY_D) - IsKeyDown(KEY_A);
+    player.direction.y = IsKeyDown(KEY_S) - IsKeyDown(KEY_W);
 
-    if (player_direction.x != 0 || player_direction.y != 0) {
-      player_position += Vector2Normalize(player_direction) * player_speed * dt;
-    }
+    player.position += Vector2Normalize(player.direction) * player.speed * dt;
 
-    if (player_position.x < 20) player_position.x = 20;
-    if (player_position.x > window_width - 20) player_position.x = (window_width - 20);
-    if (player_position.y < 20) player_position.y = 20;
-    if (player_position.y > window_height - 20) player_position.y = (window_height - 20);
+    if (player.position.x < test.width/2) player.position.x = test.width/2;
+    if (player.position.x > window_width - test.width/2) player.position.x = (window_width - test.width/2);
+    if (player.position.y < test.height) player.position.y = test.height;
+    if (player.position.y > window_height - test.height) player.position.y = (window_height - test.height);
 
     BeginDrawing();
     ClearBackground({40, 40, 40, 255});
-    DrawCircleV(player_position, 10.0f, BLUE);
+    //DrawCircleV(player.position, player.radius, BLUE);
+    Rectangle dest = {player.position.x, player.position.y, static_cast<float>(test.width) * 2, static_cast<float>(test.height) * 2};
+    DrawTexturePro(test, source, dest, {dest.width/2, dest.height/2}, 0, WHITE);
 
     EndDrawing();
   }
