@@ -10,7 +10,7 @@ int main() {
   SetWindowMonitor(0);
   SetTargetFPS(180);
 
-  Texture2D test = LoadTexture("assets/test1.png");
+  Texture2D test = LoadTexture("../assets/test3.png");
   Rectangle source = {0, 0, static_cast<float>(test.width), static_cast<float>(test.height)};
 
   while (!WindowShouldClose()) {
@@ -29,7 +29,7 @@ int main() {
     BeginDrawing();
     ClearBackground({40, 40, 40, 255});
     //DrawCircleV(player.position, player.radius, BLUE);
-    Rectangle dest = {player.position.x, player.position.y, static_cast<float>(test.width) * 2, static_cast<float>(test.height) * 2};
+    Rectangle dest = {player.position.x, player.position.y, static_cast<float>(test.width) * 1.3f, static_cast<float>(test.height) * 1.3f};
     DrawTexturePro(test, source, dest, {dest.width/2, dest.height/2}, 0, WHITE);
 
     EndDrawing();
