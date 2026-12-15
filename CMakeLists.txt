@@ -5,7 +5,9 @@ set(CMAKE_CXX_STANDARD 20)
 
 add_executable(horde_survivor main.cpp
         global.h
-        player.h)
+        player.h
+        enemy.cpp
+        enemy.h)
 
 find_package(raylib CONFIG REQUIRED)
 find_package(glfw3 CONFIG REQUIRED)
