@@ -1,6 +1,7 @@
 #include <raylib.h>
 #include <raymath.h>
 
+#include "enemy.h"
 #include "global.h"
 #include "player.h"
 
@@ -10,30 +11,40 @@ int main() {
   SetWindowMonitor(0);
   SetTargetFPS(180);
 
-  Texture2D test = LoadTexture("../assets/test3.png");
-  Rectangle source = {0, 0, static_cast<float>(test.width), static_cast<float>(test.height)};
+  texture_player = LoadTexture("../assets/player.png");
+  texture_enemy = LoadTexture("../assets/enemy.png");
+  source_player = {0, 0, static_cast<float>(texture_player.width), static_cast<float>(texture_player.height)};
+  source_enemy = {0, 0, static_cast<float>(texture_enemy.width), static_cast<float>(texture_enemy.height)};
+
+  for (int i = 0; i < 10; i++) {
+    Enemy e;
+    e.position.x = rand() % window_width;
+    e.position.y = rand() % window_height;
+
+    global::enemies.push_back(e);
+  }
 
   while (!WindowShouldClose()) {
     dt = GetFrameTime();
 
-    player.direction.x = IsKeyDown(KEY_D) - IsKeyDown(KEY_A);
-    player.direction.y = IsKeyDown(KEY_S) - IsKeyDown(KEY_W);
+    player.update();
 
-    player.position += Vector2Normalize(player.direction) * player.speed * dt;
-
-    if (player.position.x < test.width/2) player.position.x = test.width/2;
-    if (player.position.x > window_width - test.width/2) player.position.x = (window_width - test.width/2);
-    if (player.position.y < test.height) player.position.y = test.height;
-    if (player.position.y > window_height - test.height) player.position.y = (window_height - test.height);
+    for (auto &e: global::enemies) {
+      e.update();
+    }
 
     BeginDrawing();
     ClearBackground({40, 40, 40, 255});
-    //DrawCircleV(player.position, player.radius, BLUE);
-    Rectangle dest = {player.position.x, player.position.y, static_cast<float>(test.width) * 1.3f, static_cast<float>(test.height) * 1.3f};
-    DrawTexturePro(test, source, dest, {dest.width/2, dest.height/2}, 0, WHITE);
+    // disegno player
+    Rectangle dest = {player.position.x, player.position.y, static_cast<float>(texture_player.width) * 1.3f, static_cast<float>(texture_player.height) * 1.3f};
+    DrawTexturePro(texture_player, source_player, dest, {dest.width/2, dest.height/2}, 0, WHITE);
+
+    // disegno nemico
+    for (auto &e: global::enemies) e.draw();
+
+    DrawFPS(10, 10);
 
     EndDrawing();
   }
   CloseWindow();
 }
-

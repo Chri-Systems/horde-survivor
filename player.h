@@ -1,17 +1,16 @@
 #pragma once
 #include <raylib.h>
-#include "global.h"
 
-using namespace graphics;
-
-static class Player {
+inline class Player {
 public:
   float speed = 300;
-  Vector2 position = {static_cast<float>(window_width) / 2, static_cast<float>(window_height) / 2};
+  Vector2 position = {100, 100};
   Vector2 direction;
-  float healt;
-  float damage;
+  float health = 100;
+  float damage = 10;
 
+  void update();
 
 } player;
+
 
