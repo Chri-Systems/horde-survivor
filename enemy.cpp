@@ -34,11 +34,13 @@ void Enemy::draw() {
   Rectangle dest = {position.x, position.y, static_cast<float>(texture_enemy.width) * 1.3f, static_cast<float>(texture_enemy.height) * 1.3f};
   DrawTexturePro(texture_enemy, source_enemy, dest, {dest.width/2, dest.height/2}, 0, WHITE);
 
-  // DrawLine(position.x,
+  /*
+  DrawLine(position.x,
     position.y,
     position.x + direction.x * 40,
     position.y + direction.y * 40,
     YELLOW);
+    */
 
   DrawRectangleLinesEx(hitbox, 1, BLUE);
 }
