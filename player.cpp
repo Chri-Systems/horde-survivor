@@ -6,8 +6,13 @@
 void Player::update() {
   using namespace graphics;
 
+  float hitbox_height = 100;
+  float hitbox_width = 50;
+
   direction.x = IsKeyDown(KEY_D) - IsKeyDown(KEY_A);
   direction.y = IsKeyDown(KEY_S) - IsKeyDown(KEY_W);
+
+  hitbox = {position.x - hitbox_width/2, position.y - hitbox_height/2, hitbox_width, hitbox_height};
 
   position += Vector2Normalize(direction) * speed * dt;
 

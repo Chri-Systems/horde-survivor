@@ -5,17 +5,20 @@
 
 #include "global.h"
 
+
 void Enemy::update() {
+  float side = 15;
+
   direction = Vector2Normalize(Vector2Subtract(player.position, position));
-  hitbox = {position.x - 10, position.y - 10, 20, 20};
+  hitbox = {position.x - side/2, position.y - side/2, side, side};
 
   Vector2 future_pos = position + Vector2Scale(direction, speed * graphics::dt);
+  Rectangle future_hitbox_x = {future_pos.x - side/2, position.y - side/2, side, side};
+  Rectangle future_hitbox_y = {position.x - side/2, future_pos.y - side/2, side, side};
 
   for (const auto& e: global::enemies) {
     if (e.position == position) continue;
-    if (Vector2Distance(position, e.position) > 30) continue;
-    Rectangle future_hitbox_x = {future_pos.x - 10, position.y - 10, 20, 20};
-    Rectangle future_hitbox_y = {position.x - 10, future_pos.y - 10, 20, 20};
+    if (Vector2Distance(position, e.position) > side + 20) continue;
 
     if (CheckCollisionRecs(future_hitbox_x, e.hitbox)) {
       if (abs(future_pos.x - e.position.x) < abs(position.x - e.position.x)) direction.x = 0;

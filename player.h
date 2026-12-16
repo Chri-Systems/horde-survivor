@@ -8,6 +8,7 @@ public:
   Vector2 direction;
   float health = 100;
   float damage = 10;
+  Rectangle hitbox;
 
   void update();
 
