@@ -9,10 +9,11 @@ void Enemy::update() {
   direction = Vector2Normalize(Vector2Subtract(player.position, position));
   hitbox = {position.x - 10, position.y - 10, 20, 20};
 
-  for (const auto& e: global::enemies) {
+  Vector2 future_pos = position + Vector2Scale(direction, speed * graphics::dt);
 
+  for (const auto& e: global::enemies) {
     if (e.position == position) continue;
-    Vector2 future_pos = position + Vector2Scale(direction, speed * graphics::dt);
+    if (Vector2Distance(position, e.position) > 30) continue;
     Rectangle future_hitbox_x = {future_pos.x - 10, position.y - 10, 20, 20};
     Rectangle future_hitbox_y = {position.x - 10, future_pos.y - 10, 20, 20};
 
@@ -27,7 +28,6 @@ void Enemy::update() {
 
   direction = Vector2Normalize(direction);
   position += Vector2Scale(direction,speed * graphics::dt);
-
 
 }
 

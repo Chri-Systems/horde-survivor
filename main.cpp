@@ -16,7 +16,7 @@ int main() {
   source_player = {0, 0, static_cast<float>(texture_player.width), static_cast<float>(texture_player.height)};
   source_enemy = {0, 0, static_cast<float>(texture_enemy.width), static_cast<float>(texture_enemy.height)};
 
-  for (int i = 0; i < 10; i++) {
+  for (int i = 0; i < 20; i++) {
     Enemy e;
     e.position.x = rand() % window_width;
     e.position.y = rand() % window_height;
