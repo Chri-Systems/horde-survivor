@@ -11,7 +11,7 @@ int main() {
   SetWindowMonitor(0);
   SetTargetFPS(180);
 
-  texture_player = LoadTexture("../assets/player.png");
+  texture_player = LoadTexture("../assets/player_test.png");
   texture_enemy = LoadTexture("../assets/enemy.png");
   source_player = {0, 0, static_cast<float>(texture_player.width), static_cast<float>(texture_player.height)};
   source_enemy = {0, 0, static_cast<float>(texture_enemy.width), static_cast<float>(texture_enemy.height)};
