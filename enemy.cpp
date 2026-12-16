@@ -13,10 +13,13 @@ void Enemy::update() {
 
     if (e.position == position) continue;
     Vector2 future_pos = position + Vector2Scale(direction, speed * graphics::dt);
-    Rectangle future_hitbox = {future_pos.x - 10, future_pos.y - 10, 20, 20};
+    Rectangle future_hitbox_x = {future_pos.x - 10, position.y - 10, 20, 20};
+    Rectangle future_hitbox_y = {position.x - 10, future_pos.y - 10, 20, 20};
 
-    if (CheckCollisionRecs(future_hitbox, e.hitbox)) {
+    if (CheckCollisionRecs(future_hitbox_x, e.hitbox)) {
       if (abs(future_pos.x - e.position.x) < abs(position.x - e.position.x)) direction.x = 0;
+    }
+    if (CheckCollisionRecs(future_hitbox_y, e.hitbox)) {
       if (abs(future_pos.y - e.position.y) < abs(position.y - e.position.y)) direction.y = 0;
     }
 
