@@ -1,9 +1,31 @@
 #include "enemy.h"
+
+#include <iostream>
+#include <ostream>
+
 #include "global.h"
 
 void Enemy::update() {
   direction = Vector2Normalize(Vector2Subtract(player.position, position));
+  hitbox = {position.x - 10, position.y - 10, 20, 20};
+
+  for (const auto& e: global::enemies) {
+
+    if (e.position == position) continue;
+    Vector2 future_pos = position + Vector2Scale(direction, speed * graphics::dt);
+    Rectangle future_hitbox = {future_pos.x - 10, future_pos.y - 10, 20, 20};
+
+    if (CheckCollisionRecs(future_hitbox, e.hitbox)) {
+      if (abs(future_pos.x - e.position.x) < abs(position.x - e.position.x)) direction.x = 0;
+      if (abs(future_pos.y - e.position.y) < abs(position.y - e.position.y)) direction.y = 0;
+    }
+
+  }
+
+  direction = Vector2Normalize(direction);
   position += Vector2Scale(direction,speed * graphics::dt);
+
+
 }
 
 void Enemy::draw() {
@@ -12,4 +34,11 @@ void Enemy::draw() {
   Rectangle dest = {position.x, position.y, static_cast<float>(texture_enemy.width) * 1.3f, static_cast<float>(texture_enemy.height) * 1.3f};
   DrawTexturePro(texture_enemy, source_enemy, dest, {dest.width/2, dest.height/2}, 0, WHITE);
 
+  // DrawLine(position.x,
+    position.y,
+    position.x + direction.x * 40,
+    position.y + direction.y * 40,
+    YELLOW);
+
+  DrawRectangleLinesEx(hitbox, 1, BLUE);
 }

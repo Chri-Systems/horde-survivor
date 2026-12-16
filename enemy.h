@@ -10,6 +10,7 @@ public:
   Vector2 direction{};
   float health = 10;
   float damage = 5;
+  Rectangle hitbox;
 
   void update();
   void draw();
