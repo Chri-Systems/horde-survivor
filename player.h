@@ -10,7 +10,10 @@ public:
   float damage = 10;
   Rectangle hitbox;
 
+  bool is_direction_right = true;
+
   void update();
+  void draw();
 
 } player;
 

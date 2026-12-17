@@ -12,6 +12,8 @@ public:
   float damage = 5;
   Rectangle hitbox;
 
+  bool is_direction_right = true;
+
   void update();
   void draw();
 };

@@ -30,6 +30,9 @@ void Enemy::update() {
   }
 
   direction = Vector2Normalize(direction);
+  if (direction.x > 0) is_direction_right = true;
+  if (direction.x < 0) is_direction_right = false;
+
   position += Vector2Scale(direction,speed * graphics::dt);
 
 }
@@ -37,7 +40,16 @@ void Enemy::update() {
 void Enemy::draw() {
   using namespace graphics;
 
-  Rectangle dest = {position.x, position.y, static_cast<float>(texture_enemy.width) * 1.3f, static_cast<float>(texture_enemy.height) * 1.3f};
+  Rectangle dest = {
+    position.x,
+    position.y,
+    static_cast<float>(texture_enemy.width) * 1.3f,
+    static_cast<float>(texture_enemy.height) * 1.3f
+  };
+
+  if (is_direction_right) source_enemy.width = abs(source_enemy.width);
+  else source_enemy.width = abs(source_enemy.width) * -1;
+
   DrawTexturePro(texture_enemy, source_enemy, dest, {dest.width/2, dest.height/2}, 0, WHITE);
 
   /*
@@ -48,5 +60,5 @@ void Enemy::draw() {
     YELLOW);
     */
 
-  DrawRectangleLinesEx(hitbox, 1, BLUE);
+  // DrawRectangleLinesEx(hitbox, 1, BLUE);
 }
